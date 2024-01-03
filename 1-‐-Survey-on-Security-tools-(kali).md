@@ -690,7 +690,88 @@ Report – House Cleaning
 Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
 
 
+# Sniffing and Spoofing tools
 
+1. Wireshark
+
+Wireshark is a free and open-source packet analyzer tool used for network troubleshooting, analysis, and communication protocol development and education. It captures network traffic from ethernet, Bluetooth, wireless (IEEE.802.11), and frame relay connections, among others, and stores that data for offline analysis.
+
+
+This image shows the main page of the wireshark it contains many options for capturing the traffic the we select interface eg eth0 for etherenet we can see that some traffic going through eth0 we can select the interface and start the capture.
+
+
+This image shows the traffic that is captured by browsing the internet we can check various protocals eg lets check http
+
+
+2. TcpDump
+
+This program allows you to dump the traffic on a network. tcpdump is able to examine IPv4, ICMPv4, IPv6, ICMPv6, UDP, TCP, SNMP, AFS BGP, RIP, PIM, DVMRP, IGMP, SMB, OSPF, NFS and many other packet types.
+
+It can be used to print out the headers of packets on a network interface, filter packets that match a certain expression. You can use this tool to track down network problems, to detect attacks or to monitor network activities.
+
+sudo tcpdump -i eth0 -v 
+
+we use tcpdump command to run tcpdump -i to specify interface here we are using eth0 interface that is ethernet -v increase the verbosity are make the output more readable.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/b6f8099b-8e56-4049-9748-33eacf9d224f)
+
+3. Macchanger
+
+GNU MAC Changer is an utility that makes the maniputation of MAC addresses of network interfaces easier. MAC addresses are unique identifiers on networks, they only need to be unique, they can be changed on most network hardware.
+
+So we will try to change original MAC of the machine .
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/7e2cde8a-ab2d-4309-8e7d-30ed5f3b19c6)
+
+Our previous 00:0c:29:6f:8e:75 we are changing to 00:a6:29:66:86:76.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/3c801e28-6cda-4923-a41e-892ef224088b)
+
+# Post exploitation
+
+1. Powersploit
+
+PowerSploit is a collection of PowerShell scripts that aid penetration testers and red teamers in various post-exploitation activities on Windows systems. It generally contains many powershell scripts that help in perform further exploitation in windows.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/65f9c7c0-73b5-41c6-a006-a852f11f3ba2)
+
+We can see here there are many scripts like Antivirusbypass , Codeexecution etc. Suppose we send any powershell payload to windows machine we start listening for the incoming connection using multi/handler then we can get reverse shell .
+
+2. Netcat
+
+A simple Unix utility which reads and writes data across network connections using TCP or UDP protocol. It is designed to be a reliable “back-end” tool that can be used directly or easily driven by other programs and scripts. At the same time it is a feature-rich network debugging and exploration tool, since it can create almost any kind of connection you would need and has several interesting built-in capabilities.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/31ae26b5-b10b-46ff-aeda-6ec6f4c27a43)
+
+3. Weevely
+
+Weevely is a stealth PHP web shell that simulate telnet-like connection. It is an essential tool for web application post exploitation, and can be used as stealth backdoor or as a web shell to manage legit web accounts, even free hosted ones.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/360651d4-cbf9-492b-80e2-04a604b7238d)
+
+# Social Engineering Tools
+
+1.SET(Social Engineering Tool kit)
+
+The Social-Engineer Toolkit (SET) is an open-source Python-driven tool aimed at penetration testing around Social-Engineering.It can be used to perform various social engineering attacks like email phisphing, site phisphing etc.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/2f9db9cc-4989-4182-9405-9fa00809f52e)
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/343b9a80-66eb-4f54-9121-32786e297f6c)
+
+
+So in this also we have many options i.e we can clone a website or we can use template we will trying to clone tryhackme.com/login
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/5e12faf0-31c1-4826-84de-fb9a68d14177)
+
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/fad20b16-eae6-41e7-abb2-1a208b7c805c)
+
+2. Maltego
+
+Maltego is a tool that leverages open-source intelligence (OSINT).Maltego is a vital tool in the arsenal of a penetration tester. As a graphical link analysis tool, it lets you visualize connections within complex data sets, displaying interconnected links. By analyzing information from various sources such as public websites, email addresses, social media, and cryptocurrency transactions, Maltego aids in uncovering hidden relationships and patterns.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/f20173fe-be19-4cf9-9b9e-44dc1fde35bd)
 
 
 
