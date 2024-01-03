@@ -100,6 +100,133 @@ Clean up was conducted after assessment of each target to remove any artifacts f
 
 # Vulnerability Analysis Tools
 
+1. Nikto
+High-Level Summary
+
+Nikto is an open-source web server scanner which performs comprehensive tests against web servers for multiple items. You can use Nikto with any web servers like Apache, Nginx, IHS, OHS, Litespeed, and so on. Nikto can check for server configuration items such as the presence of multiple index files, HTTP server options, and will attempt to identify installed web servers and software. Items and plugins scanned by Nikto are frequently updated and can be automatically updated.
+
+Recommendations
+
+This Tool is majorly used in port scanning and security audititng
+
+Methodologies
+
+Its free utility tool available in kali linux
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/5c4983eb-d411-4a81-a806-5c629b95830c)
+
+Discovers Hosts, Scanning order and port specification, The detection of service or version and operating system, Scanning Ports.
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+We can get the information of open ports in that particular domain
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artifacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+**2. Legion**
+
+High-Level Summary
+
+Legion tool is a super-extensible and semi-automated network penetration testing framework.GUI with panels and a long list of options that allow pentesters to quickly find and exploit attack vectors on hosts. It has the feature of real-time auto-saving of project results and tasks. Legion also provides services like Automatic recon and scanning with NMAP, whataweb, sslyzer, Vulners, webslayer, SMBenum, dirbuster, nikto, Hydra, and almost 100 auto-scheduled scripts are added to it. Modular functionality of Legion Tool allows users to easily customize Legion.
+
+Recommendations
+
+Automatic detection of CVEs (Common Vulnerabilities and Exposures and CPEs (Common Platform Enumeration).
+
+Methodologies
+
+Its free utility tool available in kali linux which is GUI Based and also we can customize it.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/5a91047a-573b-4055-8183-78fc55178e90)
+
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+We can get the information of open ports of host and many more options like auto detecting CVE
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artifacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+**3. Nmap Scripting Engine (NSE)**
+
+High-Level Summary
+
+The Nmap Scripting Engine (NSE) is a powerful component of the Nmap (Network Mapper) tool that allows users to automate a variety of tasks during network exploration and security scanning. NSE is designed to extend the functionality of Nmap by enabling users to run scripts to perform tasks beyond traditional port scanning. These scripts can be used to gather additional information about target systems, detect vulnerabilities, or even automate exploitation. Nmap Scripts are written in Lua Language
+
+Recommendations
+
+Automatic detection of CVEs (Common Vulnerabilities and Exposures and CPEs (Common Platform Enumeration).
+
+Methodologies
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/7d68ac1d-1eb9-4a0f-b497-c7e12f0b8eb9)
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+We can get the information of open ports of host and many more options like auto detecting CVE
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artifacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+# Web Application Analysis Tools
+
+1.Burp Suite
+High-Level Summary
+
+Burp Suite is a cybersecurity tool designed for web application security testing. It is help in finds bugs in the websites and is gui based tool. There are 3 additions of burp suite
+
+Burp suite community (Free)
+Burp suite professional
+Burp suite Enterprise
+Recommendations
+
+It is used to perform security testing in web application and also finding exploits in that surface.
+
+Methodologies
+
+It contain many features some them are Proxy: Burp Suite acts as a proxy server between the user's browser and the target web application. It allows the user to intercept and modify the communication between the two, enabling the analysis and manipulation of HTTP requests and responses.
+
+Intruder: Burp Intruder is a powerful tool for performing automated attacks against web applications. It can be used to test the susceptibility of an application to different types of attacks, such as brute force and parameter tampering.
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/d00ef4d9-432c-45bc-b9b7-daa5d183e518)
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+We can get the information of open ports of host and many more options like auto detecting CVE
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artifacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+
+
 
 
 
