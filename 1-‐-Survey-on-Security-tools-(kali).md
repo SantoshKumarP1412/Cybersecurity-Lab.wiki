@@ -288,7 +288,6 @@ N.A.
 Penetration
 
 each module is responsible for grabbing particular information from the target website.
-![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/5022c6f7-b4f9-44d1-80ee-312cbe1cf8e9)
 
 
 Report – House Cleaning
@@ -296,11 +295,146 @@ Report – House Cleaning
 Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
 
 
+# Database Management
+
+1. SqlMap
+
+High-Level Summary
+
+sqlmap is an open-source penetration tool that automates the process of detecting and exploiting SQL injection flaws and taking over database servers.
+
+sudo sqlmap -u "http://192.168.219.129/mutillidae/index.php?page=user-info.php" -dbs
 
 
+Methodologies
+
+This tool is very smart in that it can detect the hash and also specify the type of hash which is been used to encrypt the password.
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/ce5debb7-bd92-4713-8ed7-5a0b5c180176)
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+This tool is so powerful that it can extract passwords from a vulnerable database even if the passwords are in encrypted form.
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
 
 
+# Password Attacks
 
+1.Hash Identifier
+
+High-Level Summary
+
+As the name is it used to identify the type of hashes that is given as input further based on the hash information we can crack hash using any other tools.
+
+
+Methodologies
+
+Identify the different types of hashes used to encrypt data
+
+positional arguments:
+  INPUT                    input to analyze (default: STDIN)
+
+options:
+  -e, --extended           list all possible hash algorithms including salted
+                           passwords
+  -m, --mode               show corresponding Hashcat mode in output
+  -j, --john               show corresponding JohnTheRipper format in output
+  -o FILE, --outfile FILE  write output to file
+  -h, --help               show this help message and exit
+  --version                show program's version number and exit
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/9f8426cb-e114-452a-85d1-e9248a6f9319)
+Service Enumeration
+
+N.A.
+
+Penetration
+
+Is we can see in the image the given input hash MD5
+
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+2. Hashcat
+
+It is tool that is used for cracking the password hashes
+
+suppose we have a password that is encrypted by md5 hash like this
+
+e10adc3949ba59abbe56e057f20f883e
+
+so we have to crack it
+
+sudo  hashcat -m 0 -a 0 passwork.txt /usr/share/wordlists/sqlmap.txt -o cracked2.txt
+
+what the above command mean is that where using hashcat -m 0 means md5 which can found in the hashcat man page -a 0 it is specifying the attack type in our case straight then we are the giving the file that contain
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/d8d96ec6-faa7-4561-87f9-ab743a5d9af7)
+
+Here we can see that it showing that the password is cracked now if we try to read the output file by  sudo cat cracked2.txt we get the following output shown below:
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/c7bf8de5-9182-4336-80a3-bfecd686440e)
+
+
+3. Medussa
+Medusa is a modular, speedy, and parallel, login brute-forcer. It is a very powerful and lightweight tool. Medusa tool is used to brute-force credentials in as many protocols as possible which eventually lead to remote code execution. It currently has over 21 modules, some of which are:  PcAnywhere, POP3, CVS, FTP etc.
+
+So lets try bruteforce into ssh of a user named test
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/22548d8d-0a41-4788-95f6-ed88f0a1140f)
+
+medusa -h 192.168.219.141 -u test -P /usr/share/wordlists/rockyou.txt -M ssh -n 22
+
+This is command used here -h specify the host -u for username -P for password list -M for specifying the service -n  to specify the port and we can see here that the password is 12345
+
+
+# Wireless attacks
+
+High-Level Summary
+
+sqlmap is an open-source penetration tool that automates the process of detecting and exploiting SQL injection flaws and taking over database servers.
+
+sudo sqlmap -u "http://192.168.219.129/mutillidae/index.php?page=user-info.php" -dbs
+
+
+Methodologies
+
+This tool is very smart in that it can detect the hash and also specify the type of hash which is been used to encrypt the password.
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/ce5debb7-bd92-4713-8ed7-5a0b5c180176)
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+This tool is so powerful that it can extract passwords from a vulnerable database even if the passwords are in encrypted form.
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
 
 
 
