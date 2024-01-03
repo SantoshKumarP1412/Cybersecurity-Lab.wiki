@@ -60,4 +60,41 @@ We can get the information of open ports in that particular domain
 
 Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
 
+**3. Maltego**
+
+**High-Level Summary**
+
+Maltego is an open-source intelligence forensic application. Which will help you to get more accurate information and in a smarter way. In simple words, it is an information-gathering tool.
+
+Features of Maltego:
+
+It is used for gathering information for security related work. It will save your time and make you work smarter and accurately. It will help you in the thinking process by demonstrating connected links between all the searched items. If you want to get hidden information, it(Maltego) can help you to discover it.
+
+Recommendations
+
+This Tool is majorly used in port scanning and security audititng
+
+Methodologies
+
+Its free utility tool available in kali linux
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/880109a4-824c-4c30-b0cc-1954017c9efe)
+
+Information Gathering
+
+Discovers Hosts, Scanning order and port specification, The detection of service or version and operating system, Scanning Ports.
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+We can get the information of open ports in that particular domain
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artifacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+
 
