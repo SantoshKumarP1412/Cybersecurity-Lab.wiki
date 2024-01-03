@@ -1,3 +1,5 @@
+# Information Gathering Tool
+
 **1. dmitry (Deepmagic Information Gathering Tool)**
 
 Recommendations Methodologies OS-XXXXX utilised a widely adopted approach to performing penetration testing that is effective in testing how well the Offensive Security Labs and Exam environments are secure. Below is a summary of how OS-XXXXX was able to identify and exploit a number of systems. 4 Information Gathering Service Enumeration Penetration System Vulnerable: 0.0.0.0 () Report – House Cleaning.
@@ -95,6 +97,10 @@ We can get the information of open ports in that particular domain
 Report – House Cleaning
 
 Clean up was conducted after assessment of each target to remove any artifacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+# Vulnerability Analysis Tools
+
+
 
 
 
