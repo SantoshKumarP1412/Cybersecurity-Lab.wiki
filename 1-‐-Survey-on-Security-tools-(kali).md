@@ -225,6 +225,80 @@ Report – House Cleaning
 
 Clean up was conducted after assessment of each target to remove any artifacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
 
+**2.WPscan**
+
+High-Level Summary
+
+WordPress is known to have many flaws and vulnerabilities. WPScan will scan the WordPress website
+for its version, plugins, users and also has an in-built password cracker.
+
+
+Methodologies
+
+WPScan examines your site in the same way most attackers do: It enumerates details and checks them against its database of vulnerabilities and exploits.
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/c955405b-3f27-4eb7-8889-34a860b44d26)
+
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+We can get the website information.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/5022c6f7-b4f9-44d1-80ee-312cbe1cf8e9)
+
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+**3.What Web**
+
+High-Level Summary
+
+WhatWeb identifies websites. It recognises web technologies including content management systems (CMS), blogging platforms, statistic/analytics packages, JavaScript libraries, web servers, and embedded devices.
+
+whatweb -v -a 1 website or ip_of_website 
+
+This command scans website with aggression level set to 1 -v is for more readablility
+
+Methodologies
+
+Whatweb works as an information-gathering tool and can identify all the email addresses, SQL errors, technology used in the website.
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/65c59360-92cd-4c33-8c9b-e1b49aaf20fd)
+
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+each module is responsible for grabbing particular information from the target website.
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/5022c6f7-b4f9-44d1-80ee-312cbe1cf8e9)
+
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+
+
+
+
 
 
 
