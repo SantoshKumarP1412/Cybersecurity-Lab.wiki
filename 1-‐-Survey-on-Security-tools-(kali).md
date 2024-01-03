@@ -598,6 +598,99 @@ Report – House Cleaning
 
 Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
 
+# Exploitation Tools
+
+1. Metasploit
+
+High-Level Summary
+
+Metasploit is an open source platform that supports vulnerability research, exploit development.
+
+Methodologies
+
+Metasploit's modular architecture and community support make it a powerful tool for analyzing and securing computer systems.
+
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+Metasploit provides a vast collection of exploits, payloads, and modules to identify and exploit vulnerabilities in target systems.
+
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+2. Searchsploit
+
+High-Level Summary
+
+Searchsploit is a command-line utility within the Exploit Database (Exploit-DB) that allows users to search for and quickly locate exploit code, shellcodes, and security-related documentation.
+
+
+Methodologies
+
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/05697eb2-ca59-49f8-9ded-da857aa2b9a3)
+
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+Searchsploit simplifies the process of finding and accessing publicly available exploits for known vulnerabilities.
+
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+3. Msfvenom
+
+High-Level Summary
+
+Msfvenom is a powerful tool within the Metasploit framework used for creating custom malware payloads and shellcode.
+
+
+
+Methodologies
+
+Msfvenom simplifies the process of creating malicious payloads, providing flexibility in payload types, encoding, and output formats for use in penetration testing and ethical hacking scenarios.
+
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+
+
+Service Enumeration
+
+N.A.
+
+Penetration
+output formats for use in penetration testing and ethical hacking scenarios.
+
+
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+
+
 
 
 
