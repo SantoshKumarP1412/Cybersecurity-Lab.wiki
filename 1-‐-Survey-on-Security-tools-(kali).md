@@ -407,22 +407,64 @@ This is command used here -h specify the host -u for username -P for password li
 
 # Wireless attacks
 
+1. Wifite
+
 High-Level Summary
 
-sqlmap is an open-source penetration tool that automates the process of detecting and exploiting SQL injection flaws and taking over database servers.
-
-sudo sqlmap -u "http://192.168.219.129/mutillidae/index.php?page=user-info.php" -dbs
+Wifite is a tool to audit WEP or WPA encrypted wireless networks. It uses aircrack-ng, pyrit, reaver, tshark tools to perform the audit.
 
 
 Methodologies
 
-This tool is very smart in that it can detect the hash and also specify the type of hash which is been used to encrypt the password.
+Wifite must be run as root. This is required by the suite of programs it uses. Running downloaded scripts as root is a bad idea. I recommend using the Kali Linux bootable Live CD, a bootable USB stick (for persistent), or a virtual machine. Note that Virtual Machines cannot directly access hardware so a wireless USB dongle would be required.
+
 
 Information Gathering
 
 We can conduct host discovery, custom port scanning, and custom discovery options.
 
-![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/ce5debb7-bd92-4713-8ed7-5a0b5c180176)
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/b6d0c52b-adf8-4ea2-a34d-384c8864e58f)
+Service Enumeration
+
+N.A.
+
+Penetration
+
+Wifite assumes that you have a wireless card and the appropriate drivers that are patched for injection and promiscuous/monitor mode.
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/7e791b9f-6ff7-42f0-bb23-23edadddf3ad)
+
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+2. Aircrack-ng
+
+High-Level Summary
+
+Aircrack is an all in one packet sniffer, WEP and WPA/WPA2 cracker, analyzing tool and a hash capturing tool. It is a tool used for wifi hacking. It helps in capturing the package and reading the hashes out of them and even cracking those hashes by various attacks like dictionary attacks.
+
+
+Methodologies
+
+Monitoring: Packet capture and export of data to text files for further processing by third party tools
+Attacking: Replay attacks, deauthentication, fake access points and others via packet injection
+Testing: Checking WiFi cards and driver capabilities (capture and injection)
+Cracking: WEP and WPA PSK (WPA 1 and 2)
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/da0dc29f-55f2-4c56-90ef-dff758d1466d)
+
+ airmon-ng start wlan0 
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/c1cbef00-592b-43a6-9216-2cc6ee513778)
+
+we use the airodump-ng command to check for the available wifi networks we get the following output.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/1a624126-88fb-4e5d-9a7f-07886c4219bd)
+
 
 Service Enumeration
 
@@ -430,11 +472,139 @@ N.A.
 
 Penetration
 
-This tool is so powerful that it can extract passwords from a vulnerable database even if the passwords are in encrypted form.
+It wait and capture the packet and using the .pcap file we can crack the password
+
+
 
 Report – House Cleaning
 
 Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+3. Reaver
+
+High-Level Summary
+Reaver performs a brute force attack against an access point’s Wi-Fi Protected.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/6e444b90-3cfd-420f-a41d-9d094e17af7d)
+
+
+Methodologies
+
+First we can scan the available networks with airodump-ng and selected one network and we will take the bssid of that network and we will give the input to the reaver and try to brutteforce the password.
+
+sudo reaver -i wlan0mon -b 7C:45:D0:0B:60:E8 -v
+
+In this command we will specfying the interface -i -b for bssid -v for verbosity.
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/da71b7ea-feac-4b02-a3db-efe190d00cdf)
+
+
+Service Enumeration
+
+N.A.
+
+Penetration
+So we can see here that we are trying to brutteforce the password.
+
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+# Reverse Engineering
+
+1. Nasm
+
+High-Level Summary
+
+NASM stands for Netwide Assembler. It's a popular assembler for the x86 architecture used in many Unix-like operating systems, including Linux.
+
+
+Methodologies
+
+NASM take assembly language code, which is a low-level programming language that closely maps to machine code, and convert it into machine code or object code that a computer's processor can understand and execute.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/4eabf89e-aaa2-4d6e-8dda-11f713f1efe7)
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+
+nasm -f elf32 hello.asm -o hello.o
+
+this command converts assembly code to object file.
+
+ld -m elf_i386 hello.o -o hello
+
+
+This tool Nasm very useful when we have understand the machine level language and what it does.
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+This command is used to convert the object file to execute table .
+
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+2.Radare2
+
+High-Level Summary
+
+Radare2 is an open-source framework for reverse engineering and binary analysis. It provides a comprehensive set of tools for examining, analyzing, and understanding binary files.
+
+
+
+Methodologies
+
+
+Information Gathering
+
+We can conduct host discovery, custom port scanning, and custom discovery options.
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/5fa81084-9150-4ebd-b2c3-a68d9dd60b18)
+
+9090 stands for no operation.
+
+we can take another lets try 6060
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/bc416edf-5a28-4ee9-9d17-ae962d71036f)
+
+so hexa stands for pushal
+
+It helps convert back to hex
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/74716d28-cfa2-43ef-97bd-d1f08d088840)
+
+![image](https://github.com/SantoshKumarP1412/Cybersecurity-Lab/assets/140537888/4a9ccbf2-f1b4-41b5-90de-9af2040c2fd3)
+
+Service Enumeration
+
+N.A.
+
+Penetration
+
+So we can see that we getting the assembly code and we can analyze it.
+
+
+Report – House Cleaning
+
+Clean up was conducted after assessment of each target to remove any artefacts from the penetration test. The removals included any user accounts created and any files uploaded to the targets. Additionally, any configuration changes made were reverted to their original state.
+
+
+
+
+
+
+
+
 
 
 
